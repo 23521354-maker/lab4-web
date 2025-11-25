@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Navigation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        .navbar { background: #333; color: #fff; display: flex; }
+        .navbar button { background: none; border: none; color: #fff; padding: 16px 24px; cursor: pointer; font-size: 16px; }
+        .navbar button.active { background: #555; }
+        .content { padding: 32px; background: #fff; margin: 24px auto; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">
+        <button onclick="showExercise(1)" id="btn1" class="active">Exercise 1</button>
+        <button onclick="showExercise(2)" id="btn2">Exercise 2</button>
+        <button onclick="showExercise(3)" id="btn3">Exercise 3</button>
+        <button onclick="showExercise(4)" id="btn4">Exercise 4</button>
+        <button onclick="showExercise(5)" id="btn5">Exercise 5</button>
+        <button onclick="showExercise(6)" id="btn6">Exercise 6</button>
+        <button onclick="showExercise(7)" id="btn7">Exercise 7</button>
+    </div>
+    <div class="content" id="content">
+        <h2>Exercise 1</h2>
+        <p>son hoang.</p>
+    </div>
+    <div>
+
+    </div>
+    <script>
+        // tạo function chèn ảnh
+        function insertImage(src, alt = "") {
+            return `<img src='${src}' alt='${alt}' style='max-width:100%;margin:16px 0;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,0.08);'>`;
+        }
+        
+
+        // Các hàm nội dung cho từng exercise
+        function exercise1Content() {
+            return `<h2>Exercise 1</h2>
+                <p>As I understand it, useEffect is a Hook in React that helps components perform “side effects”, which are tasks that are not simply rendering the interface, such as calling an API to get data, adding event listeners, or directly changing the DOM.</p>
+                <p>It helps components “synchronize” with external systems such as servers, browsers, or third-party widgets.</p>
+                <p>React calls it an “escape hatch” because normally React only handles the display and data inside its system. But sometimes we need to “step out” to work with other environments (such as the network, API, or real DOM), then useEffect is the tool that allows us to do that in a controlled way.</p>
+                <p>In short: useEffect helps components interact with the world outside of React while still following the data synchronization mechanism.</p>
+                ` + insertImage('img/Screenshot 2025-11-12 101245.png', 'Hình ảnh minh họa cho Exercise 1');
+        }
+        function exercise2Content() {
+            return `<h2>Exercise 2</h2>
+                <h3>1. What are the two primary differences between useRef and useState regarding component re-renders and value updates (synchronous vs. asynchronous)?</h3>
+                <p>As I understand it, useState and useRef are both used to store data inside the component, but they work quite differently in two main points:</p>
+                <b>Regarding re-rendering:</b>
+                <p>When using useState, every time I call setState() to update a new value, React will re-render the component to display the new interface.</p>
+                <p>In contrast, useRef only changes the value inside the current property, but does not cause the component to re-render, because React does not “track” this change for the display.</p>
+                <b>Regarding the time of updating the value (update timing):</b>
+                <p>useState updates asynchronously – that is, when calling setState, the new value will be updated after React completes a render cycle.</p>
+                <p>Meanwhile, useRef updates immediately (synchronously), because it is just a regular object in JavaScript. When assigning a new value to ref.current, it will change immediately without waiting for re-rendering.</p>
+                <h3>2. Explain why useRef is the correct tool for storing a setInterval ID, while useState would be inefficient.</h3>
+                <p>In case I create a setInterval (for example, as a timer), React will return an ID of that interval. This ID does not need to be displayed on the interface, it is only used internally to stop or delete the interval later.</p>
+                <p>If I save that ID using useState, then every time the ID value changes, the component will be re-rendered unnecessarily, causing poor performance.</p>
+                <p>On the contrary, when using useRef, the ref.current value can change continuously without re-rendering the interface, helping the code run lighter and smoother.</p>
+                <h3>3. What is the "cardinal rule" for when to use useState vs. when to use useRef?</h3>
+                <p>The "golden" rule (cardinal rule) is easy to remember:</p>
+                <ul>
+                    <li>If the data needs to be displayed in the interface → use useState.</li>
+                    <li>If the data only needs to be temporarily stored without affecting rendering → use useRef.</li>
+                </ul>
+                ` + insertImage('../img/Screenshot 2025-11-12 102757.png', 'Hình ảnh minh họa cho Exercise 2') + insertImage('../img/Screenshot 2025-11-12 102816.png', 'Hình ảnh minh họa cho Exercise 2');
+        }
+        function exercise3Content() {
+            return `<h2>Exercise 3</h2>
+                <p>Fetch is the browser's native API, while axios is an external library that makes network programming easier. The two biggest differences between them are:</p>
+                <b>How to handle JSON:</b>
+                <p>With fetch, when receiving a response from the server, it returns a Response object. To get JSON data, I have to call the response.json() function to convert the data into a usable format.</p>
+                <p>But axios does it for me. It automatically parses JSON and saves the result to response.data, so the code is more compact and convenient.</p>
+                <b>How to handle errors:</b>
+                <p>fetch only reports an error (reject promise) when a network error actually occurs (e.g., lost connection). But if the server returns an error code like 404 (Not Found) or 500 (Server Error), fetch is still considered successful, so .catch() will not run.</p>
+                <p>Meanwhile, axios automatically rejects the promise if it encounters any HTTP 4xx or 5xx error code. So .catch() in axios can handle all errors in one place, more convenient and clear.</p>
+                `+ insertImage('../img/Screenshot 2025-11-13 085311.png', 'Hình ảnh minh họa cho Exercise 3');
+        }
+        function exercise4Content() {
+            return `<h2>Exercise 4</h2>
+                <h3>1. What is the "single source of truth" for an input's value in a Controlled Component?</h3>
+                <p>With this pattern, the component's state is the single source of truth. The input's value cannot change unless the state changes.</p>
+                <h3>2. What is the "single source of truth" for an input's value in an Uncontrolled Component?</h3>
+                <p>In an uncontrolled component, the form data is handled by the DOM itself. The source of truth is the DOM node.</p>
+                <h3>3. What is the modern, preferred way to get the values from an Uncontrolled form upon submission? (Hint: It's not useRef)</h3>
+                <p>Implementation (Modern): The value is read only upon submission by using the native FormData API inside the onSubmit handler.</p>
+                <h3>4. List one pro and one con for using Controlled components.</h3>
+                <b>Ưu điểm (Pro):</b>
+                <p>Cho phép React kiểm soát hoàn toàn form vì state là source of truth.</p>
+                <p>Điều này cho phép bạn dễ dàng thực hiện inline validation và cập nhật UI theo từng ký tự.</p>
+                <b>Nhược điểm (Con):</b>
+                <p>Controlled components cần nhiều state và logic onChange → nặng nề, verbose.</p>
+                <p>Mỗi lần gõ phím phải re-render → kém hiệu năng nếu nhiều input.</p>
+                                ` + insertImage('img/Screenshot 2025-11-25 134217.png', 'Controlled Signup Example')
+                                    + insertImage('img/Screenshot 2025-11-25 134157.png', 'Controlled Signup Example 2');
+        }
+        function exercise5Content() {
+            return `<h2>Exercise 5</h2>
+                <h3>1. Describe the simple, common pattern for creating a &lt;ProtectedRoute /&gt; wrapper component using &lt;Outlet /&gt; and &lt;Navigate /&gt;</h3>
+                <p>Tạo một component <code>&lt;ProtectedRoute /&gt;</code> đóng vai trò “wrapper”. Bên trong nó, kiểm tra trạng thái đăng nhập (authenticated hay không):</p>
+                <ul>
+                    <li>Nếu user đã đăng nhập → render <code>&lt;Outlet /&gt;</code> (vị trí React Router sẽ render child route thực sự như Dashboard, Profile,...)</li>
+                    <li>Nếu user chưa đăng nhập → render <code>&lt;Navigate to="/login" replace /&gt;</code></li>
+                </ul>
+                <h3>2. What is the "race condition" problem this simple pattern creates when used with modern data loaders in React Router?</h3>
+                <p>Vấn đề diễn ra như sau:</p>
+                <ol>
+                    <li>Khi user truy cập một URL như <code>/dashboard</code>, React Router sẽ chạy <i>loader</i> của child route trước khi <code>&lt;ProtectedRoute /&gt;</code> kịp render và kiểm tra authentication.</li>
+                    <li>Nếu user chưa đăng nhập, loader này có thể cố gắng fetch dữ liệu nhạy cảm, gây lỗi 401/403 hoặc hiện một error flash trên màn hình.</li>
+                    <li>Sau đó <code>&lt;ProtectedRoute /&gt;</code> mới render và redirect user về <code>/login</code>.</li>
+                </ol>
+                <p>Hậu quả:</p>
+                <ul>
+                    <li>User chưa đăng nhập có thể thấy lỗi "401 Unauthorized" hoặc lỗi fetch lóe lên.</li>
+                    <li>Loader vẫn chạy dù lẽ ra không nên chạy khi chưa được xác thực, gây trải nghiệm kém và lãng phí tài nguyên.</li>
+                </ul>`;
+        }
+        function exercise6Content() {
+            return `<h2>Exercise 6</h2>
+                <h3>1. What is "prop drilling" and why is it considered a problem in React development?</h3>
+                <p>As applications grow, passing props from a top-level component down to a deeply nested child component becomes <b>'verbose and inconvenient'</b>. This problem is known as <b>'prop drilling'</b>.</p>
+                <p>Khi ứng dụng phát triển, việc truyền props từ component cha xuống component con sâu trong cây component trở nên rườm rà và bất tiện. Đây chính là vấn đề "prop drilling".</p>
+                <h3>2. Context is not a "silver bullet." For what type of state is Context a poor choice, and why? (Hint: performance)</h3>
+                <p>When a Context Provider's value changes, <b>all components consuming that context will re-render</b>.</p>
+                <p>This makes Context a poor choice for <b>high-frequency state</b>, such as the value of a form input.</p>
+                <p>Context không phải là giải pháp hoàn hảo cho mọi trường hợp. Với state thay đổi thường xuyên (như giá trị input form), Context sẽ gây ra nhiều re-render không cần thiết, ảnh hưởng đến hiệu suất.</p>`;
+        }
+        function exercise7Content() {
+            return `<h2>Exercise 7</h2>
+                <h3>1. What are the two mandatory naming conventions for a function to be considered a custom hook?</h3>
+                <ol>
+                    <li>Tên hàm phải bắt đầu bằng tiền tố <code>use</code></li>
+                    <li>Bên trong custom hook phải có thể gọi các React hooks khác</li>
+                </ol>
+                <h3>2. What is the key difference between sharing logic with a custom hook and sharing state?</h3>
+                <p>Custom hook giúp "extract component logic into reusable functions".</p>
+                <p><b>Mỗi lần component gọi custom hook → một state độc lập mới được tạo ra.</b></p>
+                <p>Điều này có nghĩa là các component khác nhau sử dụng cùng một custom hook sẽ không chia sẻ state với nhau, mà mỗi component có state riêng biệt.</p>
+                ` + insertImage('img/Screenshot 2025-11-25 142003.png', 'Custom Hook Example 1')
+                  + insertImage('img/Screenshot 2025-11-25 142013.png', 'Custom Hook Example 2');
+        }
+        function showExercise(num) {
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById('btn' + i).classList.remove('active');
+            }
+            document.getElementById('btn' + num).classList.add('active');
+            const content = document.getElementById('content');
+            let html = '';
+            switch(num) {
+                case 1:
+                    html = exercise1Content();
+                    break;
+                case 2:
+                    html = exercise2Content();
+                    break;
+                case 3:
+                    html = exercise3Content();
+                    break;
+                case 4:
+                    html = exercise4Content();
+                    break;
+                case 5:
+                    html = exercise5Content();
+                    break;
+                case 6:
+                    html = exercise6Content();
+                    break;
+                case 7:
+                    html = exercise7Content();
+                    break;
+                default:
+                    html = `<h2>Exercise</h2><p>Chọn một mục để xem nội dung.</p>`;
+            }
+            content.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
